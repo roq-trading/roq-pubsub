@@ -57,20 +57,7 @@ void Controller::operator()(Trace<Control> const &event) {
   }
 }
 
-void Controller::operator()(Trace<server::oms::OrderActionBatchBegin> const &) {
-  throw server::oms::NotSupported{"not supported"sv};
-}
-
-void Controller::operator()(Trace<server::oms::OrderActionBatchCommit> const &) {
-  throw server::oms::NotSupported{"not supported"sv};
-}
-
-void Controller::operator()(Trace<server::oms::OrderActionBatchRollback> const &) {
-  throw server::oms::NotSupported{"not supported"sv};
-}
-
-uint16_t Controller::operator()(
-    Trace<CreateOrder> const &, server::oms::Order const &, server::oms::RefData const &, [[maybe_unused]] std::string_view const &request_id) {
+uint16_t Controller::operator()(Trace<server::oms::Batch> const &) {
   throw server::oms::NotSupported{"not supported"sv};
 }
 
