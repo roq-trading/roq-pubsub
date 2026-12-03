@@ -62,6 +62,11 @@ uint16_t Controller::operator()(Trace<server::oms::Batch> const &) {
 }
 
 uint16_t Controller::operator()(
+    Trace<CreateOrder> const &, server::oms::Order const &, server::oms::RefData const &, [[maybe_unused]] std::string_view const &request_id) {
+  throw server::oms::NotSupported{"not supported"sv};
+}
+
+uint16_t Controller::operator()(
     Trace<ModifyOrder> const &,
     server::oms::Order const &,
     server::oms::RefData const &,
